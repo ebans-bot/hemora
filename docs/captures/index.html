@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hémora — écrans d’entrée</title>
+    <style>
+      :root {
+        --red: #b3261e;
+        --ink: #201a18;
+        --sand: #f8f4f1;
+        --muted: #6f625d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px 24px 64px;
+        background: var(--sand);
+        color: var(--ink);
+        font-family:
+          "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      }
+      header {
+        max-width: 1180px;
+        margin: 0 auto 32px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .brand span {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--red);
+        color: #fff;
+        font-size: 19px;
+        font-weight: 900;
+      }
+      h1 {
+        margin: 18px 0 8px;
+        font-size: 27px;
+        letter-spacing: -0.4px;
+      }
+      header p {
+        margin: 0;
+        max-width: 760px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .grid {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        gap: 28px 22px;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      }
+      figure {
+        margin: 0;
+      }
+      .phone {
+        position: relative;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #111;
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.14),
+          0 14px 30px rgba(64, 24, 18, 0.18);
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      figcaption {
+        margin-top: 10px;
+      }
+      figcaption strong {
+        display: block;
+        font-size: 13.5px;
+      }
+      figcaption small {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      footer {
+        max-width: 1180px;
+        margin: 44px auto 0;
+        padding-top: 18px;
+        border-top: 1px solid #e8deda;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span>H</span> Hémora</div>
+      <h1>Parcours d’entrée — présentation puis connexion</h1>
+      <p>
+        Quatre écrans photographiques expliquent le service, puis la connexion
+        par téléphone et code SMS. Aucune donnée technique (adresse du serveur,
+        comptes d’exemple, version) n’apparaît dans le parcours : elle reste
+        derrière les réglages, et les comptes d’exemple demandent en plus
+        l’activation du mode présentation.
+      </p>
+    </header>
+
+    <div class="grid">
+      <figure>
+        <div class="phone">
+          <img src="01-presentation-don.png" alt="Présentation : le don du sang" />
+        </div>
+        <figcaption>
+          <strong>1. Le don du sang</strong>
+          <small>« Chaque poche peut sauver une vie. »</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="02-presentation-hopital.png" alt="Présentation : les alertes" />
+        </div>
+        <figcaption>
+          <strong>2. Les alertes</strong>
+          <small>Un donneur compatible, prévenu au bon moment.</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="03-presentation-analyses.png" alt="Présentation : les analyses" />
+        </div>
+        <figcaption>
+          <strong>3. Les analyses</strong>
+          <small>Résultats privés, protégés par un code personnel.</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="04-presentation-famille.png" alt="Présentation : mère et enfant" />
+        </div>
+        <figcaption>
+          <strong>4. Mère et enfant</strong>
+          <small>Vaccinations, grossesse, demandes de sang.</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="05-connexion.png" alt="Écran de connexion" />
+        </div>
+        <figcaption>
+          <strong>Connexion</strong>
+          <small>Rôle choisi, numéro local <code>+237</code>, code SMS.</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="06-connexion-inscription.png" alt="Première inscription" />
+        </div>
+        <figcaption>
+          <strong>Première inscription</strong>
+          <small>Nom, groupe sanguin, ville — seulement si nécessaire.</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="07-reglages.png" alt="Réglages de l’application" />
+        </div>
+        <figcaption>
+          <strong>Réglages (masqués)</strong>
+          <small>Serveur, TLS, mode présentation, rejouer la présentation.</small>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone">
+          <img src="08-mode-presentation.png" alt="Mode présentation activé" />
+        </div>
+        <figcaption>
+          <strong>Mode présentation</strong>
+          <small>Les comptes d’exemple n’apparaissent qu’une fois ce mode activé.</small>
+        </figcaption>
+      </figure>
+    </div>
+
+    <footer>
+      Rendu 390 × 844. Photographies : Pexels, auteurs détaillés dans
+      <code>docs/credits-images.md</code>. Captures régénérées par
+      <code>flutter test --update-goldens test\captures_test.dart</code>
+      (variable <code>HEMORA_CAPTURES=1</code>).
+    </footer>
+  </body>
+</html>
