@@ -198,7 +198,7 @@ Lignes attendues au démarrage :
 level=INFO msg="TLS activé" empreinte_sha256=...
 level=INFO msg="Hémora démarre" ... paliers_km="[5 10 20]" attente_palier=2m0s sms_apres=20s
 level=INFO msg="moteur d'alerte démarré" attente=2m0s
-level=INFO msg="serveur Hémora à l'écoute" addr=[::]:7070 tls=true
+level=INFO msg="serveur Hémora à l'écoute" addr=[::]:8000 tls=true
 ```
 
 En mode examen, tout accélérer encore :
@@ -213,7 +213,7 @@ go run ./cmd/hemora-server
 ```powershell
 cd C:\Users\HP\Desktop\Hémora_v2\app
 adb devices                          # doit lister l'appareil
-adb reverse tcp:7070 tcp:7070        # à refaire après chaque rebranchement
+adb reverse tcp:8000 tcp:8000        # à refaire après chaque rebranchement
 flutter run --flavor client          # ou --flavor hospital
 ```
 
@@ -221,20 +221,20 @@ Installation d'un APK déjà compilé :
 
 ```powershell
 adb install -r build\app\outputs\flutter-apk\app-client-debug.apk
-adb reverse tcp:7070 tcp:7070
+adb reverse tcp:8000 tcp:8000
 ```
 
 ### Plusieurs appareils en Wi-Fi
 
 ```powershell
 ipconfig                                          # relever l'adresse IPv4 du PC
-Test-NetConnection -ComputerName 127.0.0.1 -Port 7070   # le serveur répond-il ?
+Test-NetConnection -ComputerName 127.0.0.1 -Port 8000   # le serveur répond-il ?
 ```
 
 Autoriser le port une fois, dans un PowerShell **administrateur** :
 
 ```powershell
-New-NetFirewallRule -DisplayName "Hemora serveur v2" -Direction Inbound -Protocol TCP -LocalPort 7070 -Action Allow -Profile Private
+New-NetFirewallRule -DisplayName "Hemora serveur v2" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private
 ```
 
 Vérifier une règle existante :
@@ -244,7 +244,7 @@ Get-NetFirewallRule -DisplayName "Hemora serveur v2" | Format-List Name,Enabled,
 Get-NetFirewallPortFilter -AssociatedNetFirewallRule (Get-NetFirewallRule -DisplayName "Hemora serveur v2") | Format-List Protocol,LocalPort
 ```
 
-Sur chaque téléphone : **Réglages** → IP du PC, port `7070`, TLS activé,
+Sur chaque téléphone : **Réglages** → IP du PC, port `8000`, TLS activé,
 certificat auto-signé accepté. L'indicateur doit passer à **Connecté**.
 
 ### Changer l'adresse ou le port
@@ -258,7 +258,7 @@ Trois choses doivent donc concorder : **l'IP du PC sur le réseau courant**, le
 
 | Variable | Défaut | Effet |
 |---|---|---|
-| `HEMORA_ADDR` | `:7070` | adresse d'écoute. `:7070` = toutes les interfaces (IPv4 + IPv6), ce qu'il faut pour le Wi-Fi. `127.0.0.1:7070` n'accepte que le PC lui-même. |
+| `HEMORA_ADDR` | `:8000` | adresse d'écoute. `:8000` = toutes les interfaces (IPv4 + IPv6), ce qu'il faut pour le Wi-Fi. `127.0.0.1:8000` n'accepte que le PC lui-même. |
 
 ```powershell
 cd C:\Users\HP\Desktop\Hémora_v2\server
@@ -268,8 +268,8 @@ $env:HEMORA_ADDR="0.0.0.0:8080" # équivalent explicite
 ```
 
 Au démarrage, le serveur affiche lui-même les adresses à saisir :
-`msg="accessible aux appareils du même réseau" hote=192.168.x.y port=7070`.
-Si `HEMORA_ADDR` vaut `127.0.0.1:7070`, il écrit au lieu de cela
+`msg="accessible aux appareils du même réseau" hote=192.168.x.y port=8000`.
+Si `HEMORA_ADDR` vaut `127.0.0.1:8000`, il écrit au lieu de cela
 `écoute limitée à la boucle locale : les autres appareils ne peuvent pas se connecter`.
 
 **2. Côté application (client et hôpital) — aucune recompilation nécessaire** :
@@ -281,7 +281,7 @@ est enregistré dans les préférences de l'appareil (`hemora.host` / `hemora.po
 et réutilisé aux lancements suivants ; il suffit de le refaire quand l'IP change.
 
 L'adresse par défaut d'un APK ne sert qu'à la première ouverture. Elle vient de
-`app/lib/core/storage.dart` (`defaultServerHost`, `port = 7070`) :
+`app/lib/core/storage.dart` (`defaultServerHost`, `port = 8000`) :
 
 ```powershell
 # graver 192.168.x.y comme valeur initiale (l'écran Réglages reste modifiable)
@@ -338,7 +338,7 @@ En mode MySQL, vider la base avec `docs/schema.sql` à la place.
 | Régénérer les captures | `$env:HEMORA_CAPTURES='1'; flutter test --update-goldens test\captures_test.dart` | `app/` |
 | Compiler les APK | `flutter build apk --debug --flavor client` | `app/` |
 | Démo, délais courts | `$env:HEMORA_TIER_WAIT="2m"; $env:HEMORA_SMS_AFTER="20s"` | `server/` |
-| Téléphone par USB | `adb reverse tcp:7070 tcp:7070` | n'importe où |
+| Téléphone par USB | `adb reverse tcp:8000 tcp:8000` | n'importe où |
 | Repartir de zéro | `rm -rf server/data server/certs` | racine |
 
 ---

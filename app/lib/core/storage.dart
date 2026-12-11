@@ -13,7 +13,7 @@ const String defaultServerHost = String.fromEnvironment(
 class AppSettings {
   const AppSettings({
     this.host = defaultServerHost,
-    this.port = 7070,
+    this.port = 8000,
     this.tls = true,
     this.allowBadCertificate = true,
     this.phone = '',
@@ -60,7 +60,7 @@ class AppStorage {
     final prefs = await SharedPreferences.getInstance();
     return AppSettings(
       host: prefs.getString(_kHost) ?? defaultServerHost,
-      port: prefs.getInt(_kPort) ?? 7070,
+      port: prefs.getInt(_kPort) ?? 8000,
       tls: prefs.getBool(_kTls) ?? true,
       allowBadCertificate: prefs.getBool(_kAllowBad) ?? true,
       phone: prefs.getString(_kPhone) ?? '',

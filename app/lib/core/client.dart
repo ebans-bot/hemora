@@ -32,7 +32,7 @@ extension ClientStateLabel on ClientState {
 class HemoraClient {
   HemoraClient({
     this.host = '127.0.0.1',
-    this.port = 7070,
+    this.port = 8000,
     this.tls = true,
     this.allowBadCertificate = true,
   });

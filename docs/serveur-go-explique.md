@@ -11,12 +11,12 @@ Complément utile : `docs/protocole.md` (le contrat des échanges, message par m
 ## 0. En une phrase
 
 Le serveur Hémora est un **serveur TCP en Go** : chaque appareil ouvre **une connexion
-TLS persistante** sur le port `7070`, échange des **messages JSON précédés de leur
+TLS persistante** sur le port `8000`, échange des **messages JSON précédés de leur
 longueur sur 4 octets**, et le serveur peut **pousser des événements** (alerte de sang,
 changement de statut) sur cette même connexion, sans que le téléphone ait à redemander.
 
 ```
-Application Flutter ──TLS 7070──► Server (une goroutine par connexion)
+Application Flutter ──TLS 8000──► Server (une goroutine par connexion)
                                    │
               dispatch(env) ───────┤
                                    ├─► auth  : codes SMS, jetons, hachage
@@ -26,7 +26,7 @@ Application Flutter ──TLS 7070──► Server (une goroutine par connexion)
 ```
 
 Chiffres à retenir : **34 fichiers `.go`**, environ **9 000 lignes**, **1 seul port**
-(`7070`), **une seule dépendance externe** (`go-sql-driver/mysql`).
+(`8000`), **une seule dépendance externe** (`go-sql-driver/mysql`).
 
 ---
 
@@ -86,7 +86,7 @@ C'est **la** chaîne à savoir réciter à l'oral :
 
 1. **`main`** (`cmd/hemora-server/main.go`) charge la config, ouvre la base, construit
    `hub`, `engine`, `server`, prépare TLS, puis appelle `srv.ListenAndServe(ctx, tlsConfig)`.
-2. **`ListenAndServe`** (`internal/server/server.go`) fait `net.Listen("tcp", ":7070")`,
+2. **`ListenAndServe`** (`internal/server/server.go`) fait `net.Listen("tcp", ":8000")`,
    enveloppe l'écouteur dans `tls.NewListener` et délègue à `Serve`.
 3. **`Serve`** boucle sur `ln.Accept()` et lance **`go s.handleConn(ctx, raw)`** : une
    goroutine par appareil, donc plusieurs clients en parallèle.
@@ -147,14 +147,14 @@ Certificat **auto-signé** `CN=hemora.local` et sa clé privée, générés par
 - `signal.NotifyContext` : **Ctrl+C = arrêt propre** (fermeture de l'écouteur, de toutes
   les connexions, de la base).
 - `logServerAddresses` / `lanAddresses` : affichent au démarrage les IP du PC
-  (« accessible aux appareils du même réseau hote=… port=7070 ») et préviennent si
+  (« accessible aux appareils du même réseau hote=… port=8000 ») et préviennent si
   l'écoute est limitée à `127.0.0.1`.
 
 À dire : « main ne fait que du câblage ; toute la logique est dans internal ».
 
 ### `internal/config/config.go` — la configuration (119 lignes)
 Un struct `Config` et `Load()` qui lit l'environnement avec des valeurs par défaut sûres :
-`HEMORA_ADDR=:7070` (toutes les interfaces), `HEMORA_TLS=true`, `HEMORA_DB=mysql`,
+`HEMORA_ADDR=:8000` (toutes les interfaces), `HEMORA_TLS=true`, `HEMORA_DB=mysql`,
 `HEMORA_DSN`, `HEMORA_DEV=true`, `HEMORA_SEED`, `HEMORA_TIERS=5,10,20`,
 `HEMORA_TIER_WAIT`, `HEMORA_SMS_AFTER`, `HEMORA_LOG`.
 Petites fonctions `env`, `envBool`, `envDuration`, `envFloats` : une variable absente ou
@@ -428,7 +428,7 @@ certificat d'autorité reconnue.
 cd server
 
 go build ./...                          # compile tout (produit hemora-server.exe)
-go run ./cmd/hemora-server              # démarre sur :7070, TLS activé
+go run ./cmd/hemora-server              # démarre sur :8000, TLS activé
 go test ./...                           # tests protocole, geo, store, intégration serveur
 go vet ./...                            # contrôles statiques
 gofmt -l .                              # doit ne rien afficher
@@ -441,8 +441,8 @@ HEMORA_SEED=none go run ./cmd/hemora-server
 ```
 
 Au démarrage, lire dans les logs :
-`msg="serveur Hémora à l'écoute" addr="[::]:7070" tls=true` puis
-`msg="accessible aux appareils du même réseau" hote=<IP du PC> port=7070` : c'est
+`msg="serveur Hémora à l'écoute" addr="[::]:8000" tls=true` puis
+`msg="accessible aux appareils du même réseau" hote=<IP du PC> port=8000` : c'est
 l'adresse à saisir dans les Réglages de l'application.
 
 ---

@@ -28,7 +28,7 @@ Vérifier les lignes suivantes :
 level=INFO msg="TLS activé" empreinte_sha256=... fichiers=certs
 level=INFO msg="Hémora démarre" ... mode_demo=true donnees_initiales=demo paliers_km="[5 10 20]" attente_palier=2m0s sms_apres=20s
 level=INFO msg="moteur d'alerte démarré" ... attente=2m0s
-level=INFO msg="serveur Hémora à l'écoute" addr=[::]:7070 tls=true
+level=INFO msg="serveur Hémora à l'écoute" addr=[::]:8000 tls=true
 level=INFO msg="alerte envoyée" request=req_demo_urgent tier=0 rayon_km=5 donneurs=2
 ```
 
@@ -42,7 +42,7 @@ Deux façons de lancer sur le téléphone Android.
 
 ```powershell
 cd app
-adb reverse tcp:7070 tcp:7070   # le téléphone voit le serveur du PC sur 127.0.0.1
+adb reverse tcp:8000 tcp:8000   # le téléphone voit le serveur du PC sur 127.0.0.1
 flutter run --flavor client     # ou --flavor hospital
 ```
 
@@ -50,7 +50,7 @@ Chaque flavor installe sa propre application (`Hémora Client` / `Hémora Hôpit
 les deux peuvent être présentes côte à côte sur le téléphone, avec un seul serveur.
 
 `adb reverse` fait croire au téléphone que le serveur tourne sur lui-même : l'adresse
-par défaut `127.0.0.1:7070` de l'application fonctionne sans toucher au Wi-Fi.
+par défaut `127.0.0.1:8000` de l'application fonctionne sans toucher au Wi-Fi.
 À refaire après chaque débranchement du câble.
 
 **B. APK déjà compilé**
@@ -59,7 +59,7 @@ par défaut `127.0.0.1:7070` de l'application fonctionne sans toucher au Wi-Fi.
 cd app
 flutter build apk --debug --flavor client    # ou --flavor hospital
 adb install -r build\app\outputs\flutter-apk\app-client-debug.apk
-adb reverse tcp:7070 tcp:7070
+adb reverse tcp:8000 tcp:8000
 ```
 
 Puis ouvrir **Hémora** sur le téléphone.
@@ -71,20 +71,20 @@ une connexion par appareil, toutes sur la même base. Il faut seulement que le P
 et les téléphones soient sur le **même sous-réseau** (même box ou point d'accès).
 
 1. Démarrer le serveur : il affiche les adresses utilisables, par exemple
-   `msg="accessible aux appareils du même réseau" hote=192.168.1.10 port=7070`.
-2. Autoriser le port `7070` dans le pare-feu Windows (réseau privé), une fois :
+   `msg="accessible aux appareils du même réseau" hote=192.168.1.10 port=8000`.
+2. Autoriser le port `8000` dans le pare-feu Windows (réseau privé), une fois :
 
    ```powershell
-   New-NetFirewallRule -DisplayName "Hemora serveur" -Direction Inbound -Protocol TCP -LocalPort 7070 -Action Allow -Profile Private
+   New-NetFirewallRule -DisplayName "Hemora serveur" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private
    ```
 
 3. Sur chaque téléphone : **Réglages** (icône `⋯` en haut de la photo, ou appui
-   long sur « Hémora ») → hôte = IP du PC, port `7070`, **TLS activé**,
+   long sur « Hémora ») → hôte = IP du PC, port `8000`, **TLS activé**,
    **accepter le certificat auto-signé**. Le réglage est mémorisé.
 4. Vérifier l'indicateur **Connecté** sur chaque appareil : ni câble ni
    `adb reverse` ne sont nécessaires.
 
-- Émulateur Android : hôte **`10.0.2.2`**, port `7070`, TLS activé, certificat auto-signé accepté.
+- Émulateur Android : hôte **`10.0.2.2`**, port `8000`, TLS activé, certificat auto-signé accepté.
 - Sur téléphone physique, laisser **TLS** et **accepter le certificat auto-signé** activés.
 
 ### Créer les comptes pendant la démonstration

@@ -43,7 +43,7 @@ seul : il faut tout le contenu du dossier (`flutter_windows.dll`, `dartjni.dll`,
 `data\`).
 
 Sur l'ordinateur qui héberge le serveur Go, laisser l'hôte à `127.0.0.1` et le
-port à `7070` dans les **Réglages** (TLS et certificat auto-signé activés).
+port à `8000` dans les **Réglages** (TLS et certificat auto-signé activés).
 Deux fenêtres peuvent tourner en même temps, une par rôle.
 
 Prérequis Windows : la charge de travail **« Développement Desktop en C++ »**
@@ -55,8 +55,8 @@ Les **Réglages** s'ouvrent par l'icône discrète `⋯` en haut à droite de la
 photographie, ou par un appui long sur la pastille « Hémora ». On y trouve :
 
 - hôte et port du serveur ;
-- émulateur Android : `10.0.2.2`, port `7070` ;
-- Windows/Linux : `127.0.0.1`, port `7070` ;
+- émulateur Android : `10.0.2.2`, port `8000` ;
+- Windows/Linux : `127.0.0.1`, port `8000` ;
 - téléphone physique : IP LAN du PC, même réseau Wi-Fi.
 
 Le serveur accepte **plusieurs appareils simultanément** (un client et un

@@ -9,7 +9,7 @@ Il décrit exactement ce que le serveur Go et l'application Flutter s'envoient.
 |---|---|
 | Transport | TCP, une connexion persistante par appareil |
 | Chiffrement | TLS 1.2 minimum (certificat auto-signé en démo, autorité reconnue en production) |
-| Port par défaut | `7070` |
+| Port par défaut | `8000` |
 | Encodage | UTF-8 |
 | Format | JSON, une enveloppe par message |
 

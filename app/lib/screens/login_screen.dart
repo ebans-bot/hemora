@@ -146,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
       return false;
     }
     if (port == null || port <= 0 || port > 65535) {
-      setState(() => _error = 'Port invalide (ex. 7070).');
+      setState(() => _error = 'Port invalide (ex. 8000).');
       return false;
     }
     final settings = widget.session.settings;

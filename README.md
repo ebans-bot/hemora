@@ -99,7 +99,7 @@ Sortie attendue (extraits) :
 level=INFO msg="TLS activé" empreinte_sha256=... fichiers=certs
 level=INFO msg="Hémora démarre" protocole="TCP + JSON (longueur 4 octets)" mode_demo=true paliers_km="[5 10 20]" attente_palier=1m0s sms_apres=25s
 level=INFO msg="moteur d'alerte démarré" paliers_km="[5 10 20]" attente=1m0s
-level=INFO msg="serveur Hémora à l'écoute" addr=[::]:7070 tls=true
+level=INFO msg="serveur Hémora à l'écoute" addr=[::]:8000 tls=true
 level=INFO msg="alerte envoyée" request=req_demo_urgent tier=0 rayon_km=5 donneurs=2
 ```
 
@@ -111,7 +111,7 @@ premier balayage (toutes les 5 s).
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `HEMORA_ADDR` | `:7070` | adresse d'écoute |
+| `HEMORA_ADDR` | `:8000` | adresse d'écoute |
 | `HEMORA_DATA` | `data/hemora.json` | fichier de persistance |
 | `HEMORA_CERT_DIR` | `certs` | dossier du certificat auto-signé |
 | `HEMORA_TLS` | `true` | `false` pour du TCP clair |
@@ -123,6 +123,10 @@ premier balayage (toutes les 5 s).
 | `HEMORA_LOG` | `info` | `debug`, `warn`, `error` |
 
 Exemple « examen » : `HEMORA_TIER_WAIT=10s HEMORA_SMS_AFTER=5s go run ./cmd/hemora-server`.
+
+> `HEMORA_ADDR=:8000` signifie « toutes les adresses réseau de ce PC, **port 8000
+> uniquement** ». Le serveur n'ouvre aucun autre port. Pour n'accepter que le PC
+> lui-même, utiliser `HEMORA_ADDR=127.0.0.1:8000`.
 
 ### Données simulées ou données réelles
 
@@ -205,32 +209,32 @@ et leurs auteurs sont listés dans
 ### Téléphone Android par USB (le plus fiable en démonstration)
 
 ```powershell
-adb reverse tcp:7070 tcp:7070   # le téléphone joint le serveur du PC sur 127.0.0.1
+adb reverse tcp:8000 tcp:8000   # le téléphone joint le serveur du PC sur 127.0.0.1
 cd app
 flutter run --flavor client     # ou --flavor hospital
 ```
 
-L'application garde son adresse par défaut `127.0.0.1:7070`. À refaire après chaque
+L'application garde son adresse par défaut `127.0.0.1:8000`. À refaire après chaque
 rebranchement du câble USB.
 
 ### Plusieurs appareils sur le même réseau (Wi-Fi)
 
-Le serveur écoute sur **toutes les interfaces** (`HEMORA_ADDR=:7070`) et ouvre
+Le serveur écoute sur **toutes les interfaces** (`HEMORA_ADDR=:8000`) et ouvre
 **une connexion indépendante par appareil** : plusieurs clients et plusieurs
 hôpitaux peuvent être connectés **en même temps**, chacun avec sa session, sur la
 même base. Il faut seulement que le PC et les téléphones soient sur le **même
 sous-réseau** (même box ou même point d'accès).
 
 1. Démarrer le serveur : il affiche l'adresse à saisir, par exemple
-   `msg="accessible aux appareils du même réseau" hote=192.168.1.10 port=7070`
+   `msg="accessible aux appareils du même réseau" hote=192.168.1.10 port=8000`
    (équivalent : `ipconfig`, *Adresse IPv4* de la carte Wi-Fi).
 2. Autoriser le port une seule fois, dans un PowerShell **administrateur** :
 
    ```powershell
-   New-NetFirewallRule -DisplayName "Hemora serveur" -Direction Inbound -Protocol TCP -LocalPort 7070 -Action Allow -Profile Private
+   New-NetFirewallRule -DisplayName "Hemora serveur" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private
    ```
 
-3. Dans chaque application → **Réglages** : hôte = cette IP, port `7070`, **TLS**
+3. Dans chaque application → **Réglages** : hôte = cette IP, port `8000`, **TLS**
    activé, **certificat auto-signé** accepté. Le réglage est mémorisé par appareil.
 4. Vérifier que l'indicateur de connexion passe à **Connecté** sur chaque appareil :
    `adb` n'est alors plus nécessaire.
@@ -238,7 +242,7 @@ sous-réseau** (même box ou même point d'accès).
 > Certaines box isolent les appareils entre eux (« isolation client ») : la
 > désactiver, ou partager la connexion du PC en point d'accès mobile pour que tous
 > les téléphones soient sur le même sous-réseau.
-> Si `HEMORA_ADDR` est fixé à `127.0.0.1:7070`, le serveur refuse les autres
+> Si `HEMORA_ADDR` est fixé à `127.0.0.1:8000`, le serveur refuse les autres
 > appareils et le démarrage affiche un avertissement.
 
 ### Installer l'APK compilé
@@ -247,7 +251,7 @@ sous-réseau** (même box ou même point d'accès).
 cd app
 flutter build apk --debug --flavor client    # puis --flavor hospital
 adb install -r build\app\outputs\flutter-apk\app-client-debug.apk
-adb reverse tcp:7070 tcp:7070
+adb reverse tcp:8000 tcp:8000
 ```
 
 L'APK produit fait environ 165 Mo (mode debug, toutes les architectures).
@@ -287,7 +291,7 @@ connexion).
 
 ## 6. Protocole en bref
 
-- TCP, TLS 1.2+ par défaut, port `7070`.
+- TCP, TLS 1.2+ par défaut, port `8000`.
 - Une trame = **4 octets big-endian** (longueur du JSON) + **un objet JSON**.
 - Taille maximale d'une trame : **1 Mio**.
 - Enveloppe : `{ "v": 1, "id": "...", "type": "...", "ok": true, "data": {...} }`

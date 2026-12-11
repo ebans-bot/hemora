@@ -37,7 +37,7 @@ type Config struct {
 func Load() Config {
 	dev := envBool("HEMORA_DEV", true)
 	cfg := Config{
-		Addr:     env("HEMORA_ADDR", ":7070"),
+		Addr:     env("HEMORA_ADDR", ":8000"),
 		DBKind:   strings.ToLower(env("HEMORA_DB", "mysql")),
 		DSN:      env("HEMORA_DSN", DefaultDSN),
 		DataPath: env("HEMORA_DATA", "data/hemora.json"),
