@@ -17,6 +17,10 @@ app/dist/
 transfert-hemora/
 hemora-export-*.sql
 
+# Livrables compilés de livraison/ (reconstruits, voir livraison/LISEZ-MOI.md)
+livraison/windows/
+livraison/android/*.apk
+
 # Outils de l'agent
 .freebuff/
 .cloud-attachments/

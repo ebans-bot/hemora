@@ -19,16 +19,16 @@ Serveur **Go** imposé, interface **Flutter**, équipe de 3 personnes.
 | Serveur TCP + TLS, protocole JSON à préfixe de longueur | fonctionnel |
 | Authentification téléphone + code SMS (mode démo : code renvoyé) | fonctionnel |
 | Moteur d'alerte à paliers 5 / 10 / 20 km + repli SMS | fonctionnel |
-| Application Flutter unique, 4 rôles, 16 écrans métier | fonctionnel |
+| Application Flutter unique, 2 acteurs (`client`, `hospital`), écrans métier par rôle | fonctionnel |
 | Données de démonstration cohérentes (2 hôpitaux, 14 donneurs) | fonctionnel |
-| Schéma PostgreSQL de production | documenté dans `docs/schema.sql` |
+| Schéma MySQL / MariaDB de production | documenté dans `docs/schema.sql` |
 | Documentation du protocole | `docs/protocole.md` |
 | Scénario de démonstration | `docs/demo.md` |
 | Tests Go (protocole, géo, API bout en bout) et tests Flutter | passent |
 
 Le serveur scolaire n'utilise **aucune dépendance Go externe** : la persistance est un
-magasin documentaire JSON (`server/data/hemora.json`). Le schéma PostgreSQL cible est
-fourni séparément pour la mise en production.
+magasin documentaire JSON (`server/data/hemora.json`). Le schéma MySQL / MariaDB cible
+est fourni séparément pour la mise en production.
 
 ---
 
@@ -40,7 +40,7 @@ hémora/
 ├── READMEapp.md              cahier des charges d'origine
 ├── docs/
 │   ├── protocole.md          trame, enveloppe, messages, erreurs, moteur d'alerte
-│   ├── schema.sql            schéma PostgreSQL de production
+│   ├── schema.sql            schéma MySQL / MariaDB de production (30 tables)
 │   └── demo.md               scénario de démonstration (hôpital d'abord)
 ├── server/
 │   ├── go.mod                module hemora/server, Go 1.22, stdlib uniquement
@@ -79,10 +79,11 @@ hémora/
 - **Flutter 3.24+** (testé avec Flutter 3.47 / Dart 3.13)
 - Android Studio + SDK Android pour un téléphone ou un émulateur
 - Windows/Linux desktop : chaîne C++ native (Visual Studio « Desktop development with C++ » sur Windows)
-- Facultatif : PostgreSQL 15+ pour le schéma de production
+- Facultatif : MySQL 8+ ou MariaDB (WampServer) pour le schéma de production
 
 > L'application utilise `dart:io` (`Socket`, `SecureSocket`) : elle fonctionne sur
-> **Android, Windows et Linux**, mais **pas dans un navigateur web**.
+> **Android, Windows, Linux et iOS**, mais **pas dans un navigateur web**. La version
+> iOS se compile sur un Mac avec Xcode (voir `app/README.md`, section « iPhone »).
 
 ---
 
@@ -379,14 +380,16 @@ commande ; les téléchargements déjà effectués sont conservés.
 - Les alertes épidémiques passent par une **file de validation** soignant avant
   diffusion ; la source officielle est conservée.
 - En production : certificat TLS valide, `HEMORA_DEV=false`, passerelle SMS
-  réelle, PostgreSQL chiffré, sauvegardes PITR, rôles SQL séparés.
+  réelle, MySQL chiffré, sauvegardes, comptes SQL séparés.
 
 ---
 
 ## 9. Mise en production (résumé)
 
-1. Créer la base : `psql -U hemora -d hemora -f docs/schema.sql`.
-2. Porter `server/internal/store` sur `pgx` en conservant les signatures du store.
+1. Créer la base : importer `docs/schema.sql` dans MySQL / MariaDB (onglet
+   « Importer » de phpMyAdmin, ou `mysql -u root -p < docs/schema.sql`).
+2. Porter `server/internal/store` sur un pilote MySQL (`go-sql-driver/mysql`) en
+   conservant les signatures du store.
 3. Brancher un fournisseur SMS (`internal/notify`) et une vraie push.
 4. Fournir un certificat TLS signé et désactiver l'acceptation du certificat
    auto-signé dans l'application.
