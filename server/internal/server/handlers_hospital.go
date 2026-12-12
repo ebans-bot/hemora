@@ -6,7 +6,7 @@ import (
 	"hemora/server/internal/api"
 	"hemora/server/internal/geo"
 	"hemora/server/internal/model"
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 )
 
 func (c *conn) stockUpdate(env *protocol.Envelope) *protocol.Envelope {

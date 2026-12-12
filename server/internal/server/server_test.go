@@ -15,7 +15,7 @@ import (
 	"hemora/server/internal/engine"
 	"hemora/server/internal/hub"
 	"hemora/server/internal/notify"
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 	"hemora/server/internal/server"
 	"hemora/server/internal/store"
 )

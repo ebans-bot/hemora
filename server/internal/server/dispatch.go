@@ -1,6 +1,6 @@
 package server
 
-import "hemora/server/internal/protocol"
+import "hemora/shared/protocol"
 
 // dispatch routes an authenticated request to its handler. The list is the
 // reference contract; docs/protocole.md keeps the same table in prose.

@@ -5,7 +5,7 @@ package hub
 import (
 	"sync"
 
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 )
 
 // Client is one connected device. Writes go through a bounded queue so a slow

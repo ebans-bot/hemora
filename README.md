@@ -178,6 +178,26 @@ flutter run --flavor client     # application client
 flutter run --flavor hospital   # application hôpital
 ```
 
+### La communication est faite par un client Go
+
+Sous Windows et Linux, l'application Flutter lance `hemora-client.exe`, écrit en
+Go ([`goclient/`](goclient)), qui ouvre la connexion TCP/TLS et parle le
+protocole. L'interface lui transmet les demandes par `stdin` et lit ses réponses
+par `stdout`. Le protocole lui-même est partagé avec le serveur :
+[`shared/protocol`](shared/protocol) est importé des deux côtés, il n'existe
+qu'une seule définition des trames.
+
+```bash
+cd goclient
+go build -o ../livraison/windows/client/hemora-client.exe ./cmd/hemora-client
+go test ./...                       # tests unitaires
+HEMORA_SMOKE=1 go test -run Smoke -v ./...   # bout en bout, serveur démarré
+```
+
+Le binaire doit rester **à côté** de `hemora_app.exe`. Sous Android et iOS,
+Flutter ne lance pas de programme externe : le client Dart
+(`app/lib/core/client_socket.dart`) parle le même protocole.
+
 Deux applications distinctes partagent ce code, le même serveur et la même base :
 chaque build sert **un seul acteur** (`client` ou `hospital`). Le rôle n'est donc
 plus proposé à la connexion ; un compte de l'autre acteur est refusé avec un

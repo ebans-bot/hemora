@@ -7,7 +7,7 @@ import (
 	"hemora/server/internal/api"
 	"hemora/server/internal/geo"
 	"hemora/server/internal/model"
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 )
 
 const resultsWarning = "Ces résultats sont strictement confidentiels. En cas de résultat positif, un professionnel de santé est disponible pour vous accompagner : ne restez pas seul."

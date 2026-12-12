@@ -9,7 +9,7 @@ import (
 	"hemora/server/internal/geo"
 	"hemora/server/internal/model"
 	"hemora/server/internal/notify"
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 )
 
 type idRequest struct {

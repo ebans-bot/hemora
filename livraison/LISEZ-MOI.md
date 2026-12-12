@@ -68,7 +68,12 @@ adb uninstall cm.hemora.hemora_app.hospital
 ## 3. Installer sur Windows
 
 L'exécutable a besoin de **tout son dossier** (`data\`, `flutter_windows.dll`,
-`dartjni.dll`). Ne pas déplacer le `.exe` seul.
+`dartjni.dll`, `hemora-client.exe`). Ne pas déplacer le `.exe` seul.
+
+`hemora-client.exe` est le **client Go** : il ouvre la connexion TCP/TLS et
+parle le protocole. L'interface Flutter le lance au démarrage et lui transmet
+les demandes. S'il manque, l'application affiche « Client Go introuvable :
+hemora-client.exe doit se trouver à côté de l'application. »
 
 **Lancer :**
 

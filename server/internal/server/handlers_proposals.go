@@ -7,7 +7,7 @@ import (
 	"hemora/server/internal/auth"
 	"hemora/server/internal/geo"
 	"hemora/server/internal/model"
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 )
 
 // Parcours de proposition (docs/modifications-v2.md, D2) : le client adresse une

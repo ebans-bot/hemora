@@ -8,7 +8,7 @@ import (
 	"hemora/server/internal/auth"
 	"hemora/server/internal/geo"
 	"hemora/server/internal/model"
-	"hemora/server/internal/protocol"
+	"hemora/shared/protocol"
 )
 
 var phonePattern = regexp.MustCompile(`^\+?[0-9]{8,15}$`)
